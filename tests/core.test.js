@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {amountToCents,makeEntry,makeContact,totals,periodEntries,cashFlow,expenseCategories,validDate,validateState,initialState,demoState,toCSV} from '../src/core.js';
+const entry=(id,type,category,cents,date='2026-12-24',contactId='')=>makeEntry({description:'Test',type,category,cents,date,contactId},id);
+test('money uses integer cents and rejects invalid inputs',()=>{assert.equal(amountToCents('123,45'),12345);assert.equal(amountToCents('0.01'),1);for(const s of ['-1','0','1.234','abc','1e3']) assert.throws(()=>amountToCents(s))});
+test('dates and categories validated',()=>{assert.equal(validDate('2024-02-29'),true);assert.equal(validDate('2026-02-29'),false);assert.throws(()=>entry('x','income','rent',100));assert.throws(()=>entry('x','income','sale',100,'2026-02-30'))});
+test('totals and sales do not double count',()=>{const e=[entry('1','income','sale',1000),entry('2','income','service',500),entry('3','expense','rent',200)];assert.deepEqual(totals(e),{income:1500,expense:200,balance:1300,sales:1000})});
+test('month filters, cash flow, expense grouping',()=>{const e=[entry('1','expense','rent',100,'2026-11-01'),entry('2','income','sale',200),entry('3','expense','rent',70)];assert.equal(periodEntries(e,'2026-12').length,2);assert.equal(cashFlow(e,['2026-11','2026-12'])[0].balance,-100);assert.deepEqual(expenseCategories(e),[['rent',170]])});
+test('backup validates IDs, references and duplicate IDs',()=>{const s=initialState();s.contacts=[makeContact({name:'Demo',type:'customer'},'c1')];s.entries=[entry('e1','income','sale',100,'2026-12-24','c1')];assert.deepEqual(validateState(s),s);assert.throws(()=>validateState({...s,contacts:[]}));assert.throws(()=>validateState({...s,entries:[s.entries[0],s.entries[0]]}));assert.throws(()=>validateState({...s,version:99}));});
+test('demo uses valid records and dates',()=>{const s=demoState(new Date(2026,11,3));assert.equal(s.demo,true);assert.equal(s.entries.length,48);assert.ok(s.entries.every(e=>e.date<='2026-12-03'));assert.deepEqual(validateState(s),s)});
+test('CSV escapes quotes, separators and spreadsheet formulas',()=>{const csv=toCSV(['name','notes'],[['a;b','a"b'],['=1+1','@CMD']]);assert.ok(csv.includes('"a;b";"a""b"'));assert.ok(csv.includes('"\'=1+1";"\'@CMD"'))});

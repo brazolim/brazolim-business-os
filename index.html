@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Brazolim Business OS — open-source small business management.">
+<meta name="theme-color" content="#122d2c">
+<title>Brazolim Business OS</title>
+<link rel="icon" type="image/svg+xml" href="assets/mark.svg">
+<link rel="stylesheet" href="assets/styles.css">
+<script type="module" src="src/app.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Ir para o conteúdo</a>
+<div class="layout">
+<aside class="sidebar" aria-label="Menu">
+ <div class="brand"><img src="assets/mark.svg" alt="" width="43" height="43"><div><strong>BRAZOLIM</strong><small> BUSINESS OS</small></div></div>
+ <div class="workspace"><span class="workspace-icon">B</span><div><strong id="workspace-name">Meu negócio</strong><small data-i18n="localWorkspace">Espaço local</small></div></div>
+ <p class="nav-label" data-i18n="management">GESTÃO</p>
+ <nav id="nav" aria-label="Navegação principal">
+  <button data-page="dashboard" class="active" aria-current="page"><span class="nav-icon" data-icon="dashboard"></span><span data-i18n="dashboard">Visão geral</span></button>
+  <button data-page="transactions"><span class="nav-icon" data-icon="transactions"></span><span data-i18n="transactions">Movimentações</span></button>
+  <button data-page="sales"><span class="nav-icon" data-icon="sales"></span><span data-i18n="sales">Vendas</span></button>
+  <button data-page="contacts"><span class="nav-icon" data-icon="contacts"></span><span data-i18n="contacts">Clientes e fornecedores</span></button>
+  <button data-page="reports"><span class="nav-icon" data-icon="reports"></span><span data-i18n="reports">Relatórios</span></button>
+  <button data-page="settings"><span class="nav-icon" data-icon="settings"></span><span data-i18n="settings">Configurações</span></button>
+ </nav>
+ <div class="sidebar-bottom"><span class="status-dot"></span><span data-i18n="localOnly">Dados neste dispositivo</span><small>v0.1.0 · MIT</small></div>
+</aside>
+<main id="main" tabindex="-1">
+<header class="topbar">
+ <div class="top-left"><button id="menu-toggle" class="icon-btn mobile-only" aria-label="Menu" data-icon="menu"></button><span class="breadcrumb">Business OS <span>/</span> <strong id="breadcrumb"></strong></span></div>
+ <div class="top-actions"><label class="sr-only" for="language">Language</label><select id="language"><option value="pt">PT-BR</option><option value="en">EN</option></select><button id="header-add" class="primary"><span data-icon="plus"></span><span data-i18n="newEntry">Nova movimentação</span></button></div>
+</header>
+<div id="notification" role="status" aria-live="polite"></div>
+<div class="content" id="content" aria-live="off"></div>
+<footer><span>Brazolim Solutions © 2026</span><span data-i18n="footer">Código aberto · Gestão simples.</span></footer>
+</main>
+</div>
+<dialog id="dialog"><form id="editor-form" method="dialog"><div class="dialog-head"><h2 id="dialog-title"></h2><button type="button" class="icon-btn" id="dialog-close" aria-label="Fechar" data-icon="close"></button></div><div id="dialog-body" class="dialog-body"></div><p id="form-error" class="error" role="alert"></p><div class="dialog-footer"><button type="button" id="dialog-cancel" class="secondary" data-i18n="cancel">Cancelar</button><button type="submit" class="primary" data-i18n="save">Salvar</button></div></form></dialog>
+<input type="file" id="restore-file" accept=".json,application/json" hidden>
+</body>
+</html>
